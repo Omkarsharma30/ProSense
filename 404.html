@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags -->
+    <title>404 - Page Not Found | ProSense Scarfall 2.0 Calculator</title>
+    <meta name="description" content="The page you're looking for doesn't exist. Return to ProSense Scarfall 2.0 sensitivity calculator home page.">
+    <meta name="robots" content="noindex, follow">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://prosense.app/">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .error-code {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 180px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 80px rgba(0, 255, 136, 0.5);
+            animation: glitch 3s infinite;
+        }
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        .error-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            animation: fadeInUp 0.6s ease;
+        }
+        .error-message {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease;
+        }
+        .error-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .error-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease;
+        }
+        .error-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 35px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 12px;
+            color: var(--dark-bg);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+        .error-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.5);
+        }
+        .error-btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .error-btn-secondary:hover {
+            background: rgba(0, 255, 136, 0.2);
+        }
+        .error-suggestions {
+            margin-top: 50px;
+            padding: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            max-width: 700px;
+            animation: fadeInUp 1.2s ease;
+        }
+        .error-suggestions h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--warning-color);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .suggestion-list {
+            list-style: none;
+            padding: 0;
+        }
+        .suggestion-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .suggestion-list li:last-child {
+            border-bottom: none;
+        }
+        .suggestion-icon {
+            font-size: 20px;
+        }
+        .breadcrumb {
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background">
+        <div class="gradient-overlay"></div>
+        <canvas id="particles"></canvas>
+    </div>
+
+    <div class="error-container">
+        <div class="error-icon">🎯</div>
+        <div class="error-code">404</div>
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-message">
+            Oops! Looks like this page took a wrong turn in the battlefield. 
+            The page you're looking for doesn't exist or has been moved.
+        </p>
+
+        <div class="error-actions">
+            <a href="index.html" class="error-btn">
+                <span>🏠</span>
+                Go to Home
+            </a>
+            <a href="javascript:history.back()" class="error-btn error-btn-secondary">
+                <span>⬅️</span>
+                Go Back
+            </a>
+        </div>
+
+        <div class="error-suggestions glass-card">
+            <h3>💡 You might be looking for:</h3>
+            <ul class="suggestion-list">
+                <li>
+                    <span class="suggestion-icon">🎮</span>
+                    <a href="index.html" style="color: var(--primary-color); text-decoration: none;">
+                        Sensitivity Calculator - Generate your perfect settings
+                    </a>
+                </li>
+                <li>
+                    <span class="suggestion-icon">📖</span>
+                    <span>Tutorial - Learn how to use ProSense (Click Tutorial button on home page)</span>
+                </li>
+                <li>
+                    <span class="suggestion-icon">📜</span>
+                    <span>History - View your previous calculations (Click History button)</span>
+                </li>
+                <li>
+                    <span class="suggestion-icon">🔫</span>
+                    <span>Weapon Recommendations - Optimize for specific weapons</span>
+                </li>
+                <li>
+                    <span class="suggestion-icon">⚖️</span>
+                    <a href="terms.html" style="color: var(--primary-color); text-decoration: none;">
+                        Terms & Conditions - Read our terms of service
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> / <span>404 Error</span>
+        </div>
+    </div>
+
+    <script src="particles.js"></script>
+    <!-- No need for 404-handler.js on 404 page itself -->
+</body>
+</html>

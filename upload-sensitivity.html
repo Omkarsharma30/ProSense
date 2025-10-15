@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags -->
+    <title>Upload Sensitivity - Help Train Our AI | ProSense</title>
+    <meta name="title" content="Upload Sensitivity - Help Train Our AI This | ProSense">
+    <meta name="description" content="Share your sensitivity settings to help train our AI for the community. Your contribution helps other players find their perfect sensitivity.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#00ff88">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://prosense.app/upload-sensitivity.html">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .upload-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .upload-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .upload-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .upload-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .upload-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h3::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .input-group::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 30px;
+            width: 3px;
+            height: 0;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            transition: height 0.3s ease;
+        }
+
+        .input-group:focus-within::before,
+        .input-group:hover::before {
+            height: calc(100% - 35px);
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .input-group label .required {
+            color: #ff6b6b;
+            margin-left: 4px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 39, 73, 0.6) 100%);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 39, 73, 0.6) 100%),
+                              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ff88' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat, no-repeat;
+            background-position: left, right 12px center;
+            background-size: 100%, 12px;
+            padding-right: 40px;
+        }
+
+        .input-group select option {
+            background: #0f1624;
+            color: var(--text-primary);
+            padding: 10px;
+        }
+
+        .input-group input:hover,
+        .input-group select:hover,
+        .input-group textarea:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.4), 0 0 15px rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: rgba(168, 178, 209, 0.5);
+            font-style: italic;
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 10px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-row:hover {
+            background: rgba(0, 255, 136, 0.02);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .sensitivity-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #0a0e27;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+            transition: all 0.3s ease;
+            line-height: 1.8;
+        }
+
+        .info-box:hover {
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .info-box a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-box a:hover {
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            transform: translateX(3px);
+        }
+
+        .info-box a::before {
+            content: '✉';
+            font-size: 1.1em;
+        }
+
+        .info-box strong {
+            color: var(--secondary-color);
+        }
+
+        .success-message,
+        .error-message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .error-message {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .upload-container {
+                margin-top: 80px;
+                padding: 15px;
+            }
+
+            .upload-header h1 {
+                font-size: 2rem;
+            }
+
+            .upload-card {
+                padding: 25px;
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .sensitivity-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background"></div>
+    <div id="particles-js"></div>
+
+    <div class="upload-container">
+        <div class="upload-header">
+            <h1>🎯 Share Your Sensitivity Settings</h1>
+            <p>Help the community by sharing your sensitivity settings! Your contribution helps other players find their perfect setup. All submissions are sent to <strong style="color: var(--primary-color);">okssiwan720@gmail.com</strong></p>
+            <p style="margin-top: 10px; font-size: 0.95rem; color: var(--warning-color);">
+                <em>⚠️ Note: AI training feature is currently under development</em>
+            </p>
+        </div>
+
+        <div class="upload-card">
+            <div id="successMessage" class="success-message">
+                ✓ Thank you! Your sensitivity has been submitted successfully!
+            </div>
+
+            <div id="errorMessage" class="error-message">
+                ✗ <span id="errorText"></span>
+            </div>
+
+            <div class="info-box">
+                <strong>📊 Why share your sensitivity?</strong><br>
+                By sharing your settings, you help us build a better AI model that can recommend optimal sensitivity settings to players based on their playstyle, skill level, and device. Your contribution makes the community stronger!
+                <br><br>
+                <strong>📧 Contact Us:</strong> <a href="mailto:okssiwan720@gmail.com" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">okssiwan720@gmail.com</a>
+                <br>
+                <small style="color: var(--text-muted); font-style: italic;">For questions, suggestions, or support</small>
+            </div>
+
+            <form id="uploadForm">
+                <!-- Web3Forms Access Key -->
+                <input type="hidden" name="access_key" value="#">
+                
+                <!-- Honeypot Spam Protection -->
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                
+                <!-- Additional Web3Forms Fields -->
+                <input type="hidden" name="subject" id="emailSubject" value="New Sensitivity Submission">
+                <input type="hidden" name="from_name" value="ProSense Sensitivity Form">
+                
+                <!-- Personal Info Section -->
+                <div class="form-section">
+                    <h3>👤 Player Information</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="playerName">In-Game Name <span class="required">*</span></label>
+                            <input type="text" id="playerName" name="playerName" required placeholder="Enter your in-game name">
+                        </div>
+                        <div class="input-group">
+                            <label for="uid">UID <span class="required">*</span></label>
+                            <input type="text" id="uid" name="uid" required placeholder="Enter your UID">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensitivity Info Section -->
+                <div class="form-section">
+                    <h3>🎮 Sensitivity Profile</h3>
+                    <div class="input-group">
+                        <label for="sensitivityName">Sensitivity Name <span class="required">*</span></label>
+                        <input type="text" id="sensitivityName" name="sensitivityName" required placeholder="e.g., 'Aggressive Rusher', 'Sniper Build', 'Balanced Pro'">
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="playstyle">Playstyle <span class="required">*</span></label>
+                            <select id="playstyle" name="playstyle" required>
+                                <option value="">🎯 Select your playstyle</option>
+                                <option value="aggressive">⚡ Aggressive / Rusher - Fast-paced combat</option>
+                                <option value="balanced">⚖️ Balanced / All-rounder - Versatile gameplay</option>
+                                <option value="passive">🛡️ Passive / Camper - Strategic positioning</option>
+                                <option value="sniper">🎯 Sniper / Long Range - Precision shots</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="skillLevel">Skill Level <span class="required">*</span></label>
+                            <select id="skillLevel" name="skillLevel" required>
+                                <option value="">📊 Select skill level</option>
+                                <option value="beginner">🌱 Beginner - Just starting out</option>
+                                <option value="intermediate">📈 Intermediate - Getting better</option>
+                                <option value="advanced">🏆 Advanced - High skill player</option>
+                                <option value="pro">👑 Pro - Professional level</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="device">Device Type <span class="required">*</span></label>
+                            <select id="device" name="device" required>
+                                <option value="">📱 Select device</option>
+                                <option value="phone-small">📱 Phone (< 6 inch) - Compact</option>
+                                <option value="phone-medium">📱 Phone (6-6.5 inch) - Standard</option>
+                                <option value="phone-large">📱 Phone (> 6.5 inch) - Large screen</option>
+                                <option value="tablet-small">📲 Tablet (< 9 inch) - Small tablet</option>
+                                <option value="tablet-large">📲 Tablet (> 9 inch) - Large tablet</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="fingers">Fingers Used <span class="required">*</span></label>
+                            <select id="fingers" name="fingers" required>
+                                <option value="">✋ Select fingers</option>
+                                <option value="2">👍 2 Fingers (Thumbs) - Basic control</option>
+                                <option value="3">🤟 3 Fingers - Hybrid control</option>
+                                <option value="4">🖖 4 Fingers (Claw) - Advanced control</option>
+                                <option value="5">✋ 5+ Fingers - Maximum control</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensitivity Values Section -->
+                <div class="form-section">
+                    <h3>⚙️ Sensitivity Values</h3>
+                    
+                    <h4 style="color: var(--text-secondary); margin-bottom: 15px;">📷 Camera Sensitivity (Lens)</h4>
+                    <div class="sensitivity-inputs">
+                        <div class="input-group">
+                            <label for="camTPP">TPP No Scope <span class="required">*</span></label>
+                            <input type="number" id="camTPP" name="camTPP" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="camNoScope">No Scope ADS <span class="required">*</span></label>
+                            <input type="number" id="camNoScope" name="camNoScope" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="camRed">Red Dot / Holo <span class="required">*</span></label>
+                            <input type="number" id="camRed" name="camRed" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="cam2x">2x Scope <span class="required">*</span></label>
+                            <input type="number" id="cam2x" name="cam2x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="cam3x">3x Scope <span class="required">*</span></label>
+                            <input type="number" id="cam3x" name="cam3x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="cam4x">4x Scope <span class="required">*</span></label>
+                            <input type="number" id="cam4x" name="cam4x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="cam6x">6x Scope <span class="required">*</span></label>
+                            <input type="number" id="cam6x" name="cam6x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="cam8x">8x Scope <span class="required">*</span></label>
+                            <input type="number" id="cam8x" name="cam8x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--text-secondary); margin: 25px 0 15px;">🎯 ADS Sensitivity</h4>
+                    <div class="sensitivity-inputs">
+                        <div class="input-group">
+                            <label for="adsTPP">TPP No Scope <span class="required">*</span></label>
+                            <input type="number" id="adsTPP" name="adsTPP" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="adsNoScope">No Scope ADS <span class="required">*</span></label>
+                            <input type="number" id="adsNoScope" name="adsNoScope" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="adsRed">Red Dot / Holo <span class="required">*</span></label>
+                            <input type="number" id="adsRed" name="adsRed" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="ads2x">2x Scope <span class="required">*</span></label>
+                            <input type="number" id="ads2x" name="ads2x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="ads3x">3x Scope <span class="required">*</span></label>
+                            <input type="number" id="ads3x" name="ads3x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="ads4x">4x Scope <span class="required">*</span></label>
+                            <input type="number" id="ads4x" name="ads4x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="ads6x">6x Scope <span class="required">*</span></label>
+                            <input type="number" id="ads6x" name="ads6x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="ads8x">8x Scope <span class="required">*</span></label>
+                            <input type="number" id="ads8x" name="ads8x" required min="5" max="500" placeholder="5-500">
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--text-secondary); margin: 25px 0 15px;">📱 Gyroscope Sensitivity (Lens)</h4>
+                    <div class="sensitivity-inputs">
+                        <div class="input-group">
+                            <label for="gyroTPP">TPP No Scope</label>
+                            <input type="number" id="gyroTPP" name="gyroTPP" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroNoScope">No Scope ADS</label>
+                            <input type="number" id="gyroNoScope" name="gyroNoScope" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroRed">Red Dot / Holo</label>
+                            <input type="number" id="gyroRed" name="gyroRed" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyro2x">2x Scope</label>
+                            <input type="number" id="gyro2x" name="gyro2x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyro3x">3x Scope</label>
+                            <input type="number" id="gyro3x" name="gyro3x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyro4x">4x Scope</label>
+                            <input type="number" id="gyro4x" name="gyro4x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyro6x">6x Scope</label>
+                            <input type="number" id="gyro6x" name="gyro6x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyro8x">8x Scope</label>
+                            <input type="number" id="gyro8x" name="gyro8x" min="5" max="500" placeholder="5-500">
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--text-secondary); margin: 25px 0 15px;">🔥 ADS Gyroscope Sensitivity (Recoil Control)</h4>
+                    <div class="sensitivity-inputs">
+                        <div class="input-group">
+                            <label for="gyroAdsTPP">TPP No Scope</label>
+                            <input type="number" id="gyroAdsTPP" name="gyroAdsTPP" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroAdsNoScope">No Scope ADS</label>
+                            <input type="number" id="gyroAdsNoScope" name="gyroAdsNoScope" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroAdsRed">Red Dot / Holo</label>
+                            <input type="number" id="gyroAdsRed" name="gyroAdsRed" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroAds2x">2x Scope</label>
+                            <input type="number" id="gyroAds2x" name="gyroAds2x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroAds3x">3x Scope</label>
+                            <input type="number" id="gyroAds3x" name="gyroAds3x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroAds4x">4x Scope</label>
+                            <input type="number" id="gyroAds4x" name="gyroAds4x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroAds6x">6x Scope</label>
+                            <input type="number" id="gyroAds6x" name="gyroAds6x" min="5" max="500" placeholder="5-500">
+                        </div>
+                        <div class="input-group">
+                            <label for="gyroAds8x">8x Scope</label>
+                            <input type="number" id="gyroAds8x" name="gyroAds8x" min="5" max="500" placeholder="5-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Notes Section -->
+                <div class="form-section">
+                    <h3>📝 Additional Notes</h3>
+                    <div class="input-group">
+                        <label for="notes">Share your experience or tips (Optional)</label>
+                        <textarea id="notes" name="notes" placeholder="e.g., 'These settings work great for close combat' or 'Perfect for sniping in ranked matches'"></textarea>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">Submit Sensitivity</button>
+                    <br>
+                    <a href="index.html" class="back-link">← Back to Calculator</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Particles JS -->
+    <script src="particles.js"></script>
+    <script src="communityData.js"></script>
+    <script>
+        // Initialize particles
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: '#00ff88' },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.5, random: false },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#00ff88',
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: 'none',
+                        random: false,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: { enable: true, mode: 'repulse' },
+                        onclick: { enable: true, mode: 'push' },
+                        resize: true
+                    }
+                },
+                retina_detect: true
+            });
+        }
+
+        // Form submission handler
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            // Hide messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            // Collect form data
+            const formData = {
+                playerInfo: {
+                    playerName: document.getElementById('playerName').value,
+                    uid: document.getElementById('uid').value
+                },
+                sensitivityProfile: {
+                    name: document.getElementById('sensitivityName').value,
+                    playstyle: document.getElementById('playstyle').value,
+                    skillLevel: document.getElementById('skillLevel').value,
+                    device: document.getElementById('device').value,
+                    fingers: document.getElementById('fingers').value
+                },
+                sensitivityValues: {
+                    camera: {
+                        tppNoScope: parseInt(document.getElementById('camTPP').value),
+                        noScopeADS: parseInt(document.getElementById('camNoScope').value),
+                        redDot: parseInt(document.getElementById('camRed').value),
+                        x2: parseInt(document.getElementById('cam2x').value),
+                        x3: parseInt(document.getElementById('cam3x').value),
+                        x4: parseInt(document.getElementById('cam4x').value),
+                        x6: parseInt(document.getElementById('cam6x').value),
+                        x8: parseInt(document.getElementById('cam8x').value)
+                    },
+                    ads: {
+                        tppNoScope: parseInt(document.getElementById('adsTPP').value),
+                        noScopeADS: parseInt(document.getElementById('adsNoScope').value),
+                        redDot: parseInt(document.getElementById('adsRed').value),
+                        x2: parseInt(document.getElementById('ads2x').value),
+                        x3: parseInt(document.getElementById('ads3x').value),
+                        x4: parseInt(document.getElementById('ads4x').value),
+                        x6: parseInt(document.getElementById('ads6x').value),
+                        x8: parseInt(document.getElementById('ads8x').value)
+                    },
+                    gyro: {
+                        tppNoScope: document.getElementById('gyroTPP').value ? parseInt(document.getElementById('gyroTPP').value) : null,
+                        noScopeADS: document.getElementById('gyroNoScope').value ? parseInt(document.getElementById('gyroNoScope').value) : null,
+                        redDot: document.getElementById('gyroRed').value ? parseInt(document.getElementById('gyroRed').value) : null,
+                        x2: document.getElementById('gyro2x').value ? parseInt(document.getElementById('gyro2x').value) : null,
+                        x3: document.getElementById('gyro3x').value ? parseInt(document.getElementById('gyro3x').value) : null,
+                        x4: document.getElementById('gyro4x').value ? parseInt(document.getElementById('gyro4x').value) : null,
+                        x6: document.getElementById('gyro6x').value ? parseInt(document.getElementById('gyro6x').value) : null,
+                        x8: document.getElementById('gyro8x').value ? parseInt(document.getElementById('gyro8x').value) : null
+                    },
+                    gyroADS: {
+                        tppNoScope: document.getElementById('gyroAdsTPP').value ? parseInt(document.getElementById('gyroAdsTPP').value) : null,
+                        noScopeADS: document.getElementById('gyroAdsNoScope').value ? parseInt(document.getElementById('gyroAdsNoScope').value) : null,
+                        redDot: document.getElementById('gyroAdsRed').value ? parseInt(document.getElementById('gyroAdsRed').value) : null,
+                        x2: document.getElementById('gyroAds2x').value ? parseInt(document.getElementById('gyroAds2x').value) : null,
+                        x3: document.getElementById('gyroAds3x').value ? parseInt(document.getElementById('gyroAds3x').value) : null,
+                        x4: document.getElementById('gyroAds4x').value ? parseInt(document.getElementById('gyroAds4x').value) : null,
+                        x6: document.getElementById('gyroAds6x').value ? parseInt(document.getElementById('gyroAds6x').value) : null,
+                        x8: document.getElementById('gyroAds8x').value ? parseInt(document.getElementById('gyroAds8x').value) : null
+                    }
+                },
+                notes: document.getElementById('notes').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                // Initialize community data handler
+                const dataHandler = new CommunityDataHandler();
+                
+                // Validate data
+                const validation = dataHandler.validateData(formData);
+                
+                if (!validation.isValid) {
+                    errorText.textContent = validation.errors.join(', ');
+                    errorMsg.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = this.querySelector('.submit-btn');
+                const originalBtnText = submitBtn.textContent;
+                submitBtn.textContent = 'Submitting...';
+                submitBtn.disabled = true;
+                
+                // Prepare data for Web3Forms - Create FormData manually
+                const web3FormData = new FormData();
+                web3FormData.append('access_key', '69bbf93b-469f-4878-87e9-9655ff913b52');
+                
+                // Add formatted sensitivity data as JSON string for email
+                const sensitivitySummary = `
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 NEW SENSITIVITY SUBMISSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👤 PLAYER INFO:
+• Name: ${formData.playerInfo.playerName}
+• UID: ${formData.playerInfo.uid}
+
+🎮 PROFILE:
+• Sensitivity Name: ${formData.sensitivityProfile.name}
+• Playstyle: ${formData.sensitivityProfile.playstyle}
+• Skill Level: ${formData.sensitivityProfile.skillLevel}
+• Device: ${formData.sensitivityProfile.device}
+• Fingers: ${formData.sensitivityProfile.fingers}
+
+📷 CAMERA SENSITIVITY:
+• TPP No Scope: ${formData.sensitivityValues.camera.tppNoScope}
+• No Scope ADS: ${formData.sensitivityValues.camera.noScopeADS}
+• Red Dot: ${formData.sensitivityValues.camera.redDot}
+• 2x: ${formData.sensitivityValues.camera.x2}
+• 3x: ${formData.sensitivityValues.camera.x3}
+• 4x: ${formData.sensitivityValues.camera.x4}
+• 6x: ${formData.sensitivityValues.camera.x6}
+• 8x: ${formData.sensitivityValues.camera.x8}
+
+🎯 ADS SENSITIVITY:
+• TPP No Scope: ${formData.sensitivityValues.ads.tppNoScope}
+• No Scope ADS: ${formData.sensitivityValues.ads.noScopeADS}
+• Red Dot: ${formData.sensitivityValues.ads.redDot}
+• 2x: ${formData.sensitivityValues.ads.x2}
+• 3x: ${formData.sensitivityValues.ads.x3}
+• 4x: ${formData.sensitivityValues.ads.x4}
+• 6x: ${formData.sensitivityValues.ads.x6}
+• 8x: ${formData.sensitivityValues.ads.x8}
+
+📱 GYROSCOPE SENSITIVITY:
+• TPP No Scope: ${formData.sensitivityValues.gyro.tppNoScope || 'N/A'}
+• No Scope ADS: ${formData.sensitivityValues.gyro.noScopeADS || 'N/A'}
+• Red Dot: ${formData.sensitivityValues.gyro.redDot || 'N/A'}
+• 2x: ${formData.sensitivityValues.gyro.x2 || 'N/A'}
+• 3x: ${formData.sensitivityValues.gyro.x3 || 'N/A'}
+• 4x: ${formData.sensitivityValues.gyro.x4 || 'N/A'}
+• 6x: ${formData.sensitivityValues.gyro.x6 || 'N/A'}
+• 8x: ${formData.sensitivityValues.gyro.x8 || 'N/A'}
+
+🔥 ADS GYROSCOPE SENSITIVITY:
+• TPP No Scope: ${formData.sensitivityValues.gyroADS.tppNoScope || 'N/A'}
+• No Scope ADS: ${formData.sensitivityValues.gyroADS.noScopeADS || 'N/A'}
+• Red Dot: ${formData.sensitivityValues.gyroADS.redDot || 'N/A'}
+• 2x: ${formData.sensitivityValues.gyroADS.x2 || 'N/A'}
+• 3x: ${formData.sensitivityValues.gyroADS.x3 || 'N/A'}
+• 4x: ${formData.sensitivityValues.gyroADS.x4 || 'N/A'}
+• 6x: ${formData.sensitivityValues.gyroADS.x6 || 'N/A'}
+• 8x: ${formData.sensitivityValues.gyroADS.x8 || 'N/A'}
+
+📝 NOTES: ${formData.notes || 'None'}
+
+⏰ Submitted: ${new Date().toLocaleString()}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                `;
+                
+                web3FormData.append('message', sensitivitySummary);
+                web3FormData.append('subject', `🎯 ProSense: New Sensitivity - ${formData.sensitivityProfile.name} by ${formData.playerInfo.playerName}`);
+                web3FormData.append('from_name', 'ProSense Sensitivity Calculator');
+                web3FormData.append('email', 'okssiwan720@gmail.com');
+                web3FormData.append('replyto', 'okssiwan720@gmail.com');
+                
+                // Send to Web3Forms
+                console.log('Sending to Web3Forms...');
+                const web3Response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: web3FormData
+                });
+                
+                const web3Result = await web3Response.json();
+                console.log('Web3Forms Response:', web3Result);
+                
+                if (web3Response.status === 200 && web3Result.success) {
+                    // Also save locally
+                    dataHandler.addSensitivityData(formData);
+                    
+                    // Show success message
+                    successMsg.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <span style="font-size: 24px;">✓</span>
+                            <strong>Thank You!</strong>
+                        </div>
+                        <p style="margin: 5px 0;">Your sensitivity has been submitted successfully!</p>
+                        <small style="color: var(--text-muted);">📧 Email sent to: <strong style="color: var(--primary-color);">okssiwan720@gmail.com</strong></small>
+                    `;
+                    successMsg.style.display = 'block';
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Hide success message after 7 seconds
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 7000);
+                    
+                    // Log statistics
+                    console.log('Community Data Statistics:', dataHandler.getStatistics());
+                } else {
+                    // Show specific error from Web3Forms
+                    console.error('Web3Forms Error:', web3Result);
+                    throw new Error(web3Result.message || 'Failed to submit to Web3Forms. Response: ' + JSON.stringify(web3Result));
+                }
+                
+                // Restore button
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+                
+            } catch (error) {
+                // Restore button
+                const submitBtn = this.querySelector('.submit-btn');
+                submitBtn.textContent = 'Submit Sensitivity';
+                submitBtn.disabled = false;
+                
+                // Show detailed error message
+                let errorMessage = '⚠️ SUBMISSION FAILED - Function Not Working Properly. ';
+                
+                if (error.message) {
+                    errorMessage += `Error: ${error.message}. `;
+                } else {
+                    errorMessage += 'Unknown error occurred. ';
+                }
+                
+                // Add troubleshooting tips
+                errorMessage += '\n\nPossible issues:\n';
+                errorMessage += '• Internet connection problem\n';
+                errorMessage += '• Web3Forms service unavailable\n';
+                errorMessage += '• Email verification required\n';
+                errorMessage += '• Access key may be invalid\n\n';
+                errorMessage += 'Your data has been saved locally as backup. Please try again later or contact support.';
+                
+                errorText.innerHTML = errorMessage.replace(/\n/g, '<br>');
+                errorMsg.style.display = 'block';
+                
+                // Detailed console logging
+                console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+                console.error('❌ FORM SUBMISSION FAILED');
+                console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+                console.error('Error Message:', error.message);
+                console.error('Error Stack:', error.stack);
+                console.error('Error Object:', error);
+                console.error('Form Data:', formData);
+                console.error('Timestamp:', new Date().toISOString());
+                console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+                
+                // Try to save locally as backup
+                try {
+                    const dataHandler = new CommunityDataHandler();
+                    dataHandler.addSensitivityData(formData);
+                    console.log('✓ Data saved locally as backup');
+                    errorText.innerHTML += '<br><br><strong style="color: #00ff88;">✓ Data saved locally as backup!</strong>';
+                } catch (backupError) {
+                    console.error('✗ Failed to save local backup:', backupError);
+                }
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
